@@ -1,41 +1,25 @@
-# Gateway DNS GuardDNS
+# GuardDNS DNS Gateway 2.0
 
-Servidor DNS local de laboratorio. Contrasta cada dominio consultado con la lista pública de amenazas de URLhaus, bloquea las coincidencias y reenvía el resto al DNS upstream configurado. No utiliza IA ni reglas manuales.
+El gateway DNS escucha en `127.0.0.1:5353` para pruebas o en `127.0.0.1:53` para conectarlo temporalmente al DNS de Windows.
 
-## Requisitos
+## Flujo de decisión
 
-- Python 3.10 o posterior.
-- `pip install -r requirements.txt`
-- Apache y MySQL activos en XAMPP para guardar la bitácora.
-- Conexión a Internet para descargar y actualizar la lista URLhaus.
+1. Consulta FastAPI (`/predict`) para que la lista blanca explícita tenga precedencia.
+2. FastAPI combina feeds de alta confianza, reputación externa opcional y ML.
+3. Si FastAPI no responde, el gateway conserva el servicio DNS y aplica URLhaus local como respaldo.
+4. Los dominios bloqueados se dirigen a `GUARDDNS_ALERT_IP` (por defecto `127.0.0.1`).
 
-## Ejecución
+El feed local se compara por host exacto para evitar bloquear subdominios o dominios hermanos no incluidos.
 
-Desde la carpeta `guarddns-xampp`:
+## Variables principales
 
-```bash
-pip install -r dns-gateway/requirements.txt
-python dns-gateway/dns_gateway.py
-```
+- `GUARDNS_DNS_HOST` (default `127.0.0.1`)
+- `GUARDNS_DNS_PORT` (default `5353`)
+- `GUARDDNS_UPSTREAM` (default `1.1.1.1:53,8.8.8.8:53`)
+- `GUARDDNS_AI_URL` (default `http://127.0.0.1:8000`)
+- `GUARDDNS_API_KEY` (debe coincidir con FastAPI)
+- `GUARDNS_URLHAUS_AUTH_KEY` (opcional)
+- `GUARDDNS_LOG_API_KEY` (opcional, clave de bitácora)
+- `GUARDDNS_ALERT_IP` (default `127.0.0.1`)
 
-El gateway escucha en `127.0.0.1:5353`, utiliza `1.1.1.1:53` como upstream y actualiza la lista cada seis horas. URLhaus requiere una Auth-Key gratuita. Configura `GUARDNS_URLHAUS_AUTH_KEY` en PowerShell antes de iniciar el gateway.
-
-Prueba con:
-
-```bash
-dig @127.0.0.1 -p 5353 google.com A
-```
-
-## Variables opcionales
-
-- `GUARDNS_DNS_HOST`: dirección de escucha.
-- `GUARDNS_DNS_PORT`: puerto DNS (predeterminado 5353).
-- `GUARDDNS_UPSTREAM`: servidor upstream `IP:PUERTO`.
-- `GUARDNS_FEED_URL`: URL alternativa de la fuente (opcional).
-- `GUARDNS_URLHAUS_AUTH_KEY`: Auth-Key personal gratuita de URLhaus (necesaria para descargar el hostfile).
-- `GUARDNS_FEED_REFRESH`: intervalo de actualización en segundos (21600).
-- `GUARDNS_LOG_URL`: endpoint PHP para registrar consultas.
-
-## Alcance
-
-La lista URLhaus contiene dominios asociados con URLs maliciosas reportadas. No detecta por sí sola todos los sitios de phishing ni certifica como seguro un dominio que no aparezca en la lista. Si no puede descargar la fuente, conserva la última lista válida; si aún no tiene una lista, reenvía las consultas sin filtrarlas. El puerto 5353 evita modificar la configuración DNS del equipo durante las pruebas. Para usarlo en una red se necesita configuración administrativa, pruebas y controles adicionales.
+Instalación y pruebas: `docs/INSTALACION_Y_PRUEBAS_GUARDDNS_2_0.md`.

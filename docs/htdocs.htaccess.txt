@@ -1,0 +1,11 @@
+# Copiar este archivo como C:\xampp\htdocs\.htaccess
+# Requiere Apache 2.4 y mod_rewrite habilitado.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1|\[::1\]|192\.168\.[0-9]+\.[0-9]+|10\.[0-9]+\.[0-9]+\.[0-9]+|172\.(1[6-9]|2[0-9]|3[01])\.[0-9]+\.[0-9]+)(:[0-9]+)?$ [NC]
+    RewriteCond %{REQUEST_URI} !^/guarddns-xampp/blocked\.php$ [NC]
+    RewriteRule ^ /guarddns-xampp/blocked.php [END]
+</IfModule>
+
+# Evita mostrar listados de carpetas.
+Options -Indexes

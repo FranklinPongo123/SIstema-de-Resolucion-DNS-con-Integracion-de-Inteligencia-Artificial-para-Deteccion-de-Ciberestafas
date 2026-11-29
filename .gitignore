@@ -1,0 +1,22 @@
+# Entornos y artefactos locales
+.venv/
+**/.venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.guarddns.example
+*.log
+
+# Datos de entrenamiento descargados y regenerables
+ml-service/data/raw/
+ml-service/data/dataset.csv
+
+# Archivos locales de configuración/credenciales
+*.local.php
+secrets/
+
+# Local secrets
+app/config.local.php
+.env

@@ -1,4 +1,7 @@
 Options -Indexes
-<FilesMatch "^(README\.md|.*\.sql)$">
-  Require all denied
-</FilesMatch>
+
+<IfModule mod_authz_core.c>
+    <FilesMatch "(?i)(^\.|\.(md|sql|py|pyc|pyo|joblib|csv|json|ini|log|bak|old|zip|txt)$)">
+        Require all denied
+    </FilesMatch>
+</IfModule>

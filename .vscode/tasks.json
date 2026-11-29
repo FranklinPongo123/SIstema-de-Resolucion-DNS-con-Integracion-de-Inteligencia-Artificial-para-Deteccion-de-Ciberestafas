@@ -1,0 +1,75 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "GuardDNS: API ML (FastAPI)",
+      "type": "shell",
+      "command": "${workspaceFolder}/ml-service/.venv/Scripts/python.exe",
+      "args": [
+        "-m",
+        "uvicorn",
+        "api_server:app",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8000"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/ml-service",
+        "env": {
+          "GUARDDNS_API_KEY": "${input:apiKey}"
+        }
+      },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always"
+      }
+    },
+    {
+      "label": "GuardDNS: Gateway (puerto 5353, pruebas)",
+      "type": "shell",
+      "command": "${workspaceFolder}/dns-gateway/.venv/Scripts/python.exe",
+      "args": [
+        "dns_gateway.py"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}/dns-gateway",
+        "env": {
+          "GUARDDNS_API_KEY": "${input:apiKey}",
+          "GUARDDNS_LOG_API_KEY": "${input:logApiKey}",
+          "GUARDNS_URLHAUS_AUTH_KEY": "${input:urlhausKey}",
+          "GUARDNS_DNS_HOST": "127.0.0.1",
+          "GUARDNS_DNS_PORT": "5353"
+        }
+      },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always"
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "id": "apiKey",
+      "type": "promptString",
+      "description": "Clave GUARDDNS_API_KEY de FastAPI",
+      "password": true
+    },
+    {
+      "id": "logApiKey",
+      "type": "promptString",
+      "description": "Clave GUARDDNS_LOG_API_KEY de la bitácora PHP",
+      "password": true
+    },
+    {
+      "id": "urlhausKey",
+      "type": "promptString",
+      "description": "Auth-Key personal de URLhaus (vacía para omitir la fuente)",
+      "password": true
+    }
+  ]
+}

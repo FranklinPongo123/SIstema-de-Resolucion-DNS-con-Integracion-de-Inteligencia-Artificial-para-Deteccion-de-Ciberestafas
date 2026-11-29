@@ -1,0 +1,83 @@
+{
+  "version": "2026-11-12",
+  "sklearn": "1.9.1",
+  "n_train": 231109,
+  "n_val": 48478,
+  "n_test": 48684,
+  "fpr_objetivo_bloqueo": 0.005,
+  "fpr_objetivo_aviso": 0.02,
+  "auc": {
+    "texto": 0.9477,
+    "caracteristicas": 0.8866,
+    "ensamble": 0.9424
+  },
+  "average_precision_ensamble": 0.9258,
+  "bloqueo": {
+    "umbral": 0.8772,
+    "recall": 0.5007,
+    "fpr": 0.00318,
+    "precision": 0.9897,
+    "f1": 0.665,
+    "precision_con_prevalencia_1%": 0.614,
+    "tp": 9260,
+    "fp": 96,
+    "fn": 9233,
+    "tn": 30095
+  },
+  "aviso": {
+    "umbral": 0.7245,
+    "recall": 0.6313,
+    "fpr": 0.01626,
+    "precision": 0.9596,
+    "f1": 0.7616,
+    "precision_con_prevalencia_1%": 0.2816,
+    "tp": 11674,
+    "fp": 491,
+    "fn": 6819,
+    "tn": 29700
+  },
+  "recall_por_fuente": {
+    "openphish": {
+      "n": 6,
+      "bloqueado": 0.3333,
+      "detectado_o_aviso": 0.6667
+    },
+    "phishing_database": {
+      "n": 17307,
+      "bloqueado": 0.4727,
+      "detectado_o_aviso": 0.6085
+    },
+    "synthetic_bo": {
+      "n": 1180,
+      "bloqueado": 0.9127,
+      "detectado_o_aviso": 0.9644
+    }
+  },
+  "importancia_caracteristicas": {
+    "len_host": 0.09291,
+    "host_digit_ratio": 0.09281,
+    "mean_label_len": 0.06825,
+    "tld_suspicious": 0.04657,
+    "len_sld": 0.04033,
+    "n_subdomains": 0.0365,
+    "max_label_len": 0.01957,
+    "kw_generic": 0.01718,
+    "sld_digit_ratio": 0.01503,
+    "sld_hyphens": 0.01199,
+    "brand_hit": 0.01198,
+    "sld_max_consonant_run": 0.01065,
+    "tld_len": 0.00985,
+    "sld_vowel_ratio": 0.00837,
+    "n_labels": 0.00561,
+    "brand_similarity": 0.0046,
+    "kw_bolivia": 0.00372,
+    "sld_entropy": 0.00294,
+    "leet_mix": 0.00259,
+    "sld_max_digit_run": 0.00075,
+    "looks_like_ip": 0.00074,
+    "tld_is_bo": 0.00036,
+    "is_punycode": 0.00011,
+    "brand_impersonation": 0.0,
+    "typosquat": 0.0
+  }
+}
